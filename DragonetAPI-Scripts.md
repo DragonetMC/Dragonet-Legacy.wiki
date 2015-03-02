@@ -19,4 +19,4 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 
 
 ## Functions:
-* org.dragonet.rhino.api.functions.clientMessage.clientMessage(str) - Broadcasts a message (str) to the server
+* `org.dragonet.rhino.api.functions.clientMessage.clientMessage(str)` - Broadcasts a message (str) to the server
