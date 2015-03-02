@@ -14,7 +14,7 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 ## Hooks:
 * Tick - Called every server tick (twentieth of a second)
 * useItem - Called whenever an item is used (In Development)
-* destoryBlock - Called whenever a block is destroyed (In Development)
+* destroyBlock - Called whenever a block is destroyed (In Development)
 * onConnect - Called whenever a client connects to the server (In Development)
 
 
