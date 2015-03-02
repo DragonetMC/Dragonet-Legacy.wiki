@@ -4,9 +4,14 @@ A DragonetAPI Script (a "DAPIS") is a script (written in the JavaScript language
 
 Example:
 
+    function clientMessage(str)
+    {
+        org.dragonet.rhino.api.functions.clientMessage.clientMessage(str);
+    }
+
     function Tick()
     {
-        java.lang.System.out.println("Server Tick!");
+        clientMessage("Server Tick!");
     }
 
 Save that code as a file with a `.js` extension and plop it in your `plugins` folder, and the next time you launch Dragonet, `"Server Tick!"` will be printed every tick (`0.05` of a second) in the console.
