@@ -20,3 +20,4 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 
 ## Functions:
 * `clientMessage(str)` - Broadcasts a message (str) to the server
+* `addItemInventory(PlayerName, MaterialName, Count)` - Adds an item `MaterialName` to the player `PlayerName`'s inventory (See the List of Material Names page for a list)
