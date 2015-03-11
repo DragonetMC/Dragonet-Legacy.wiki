@@ -1,5 +1,6 @@
 List of Material Names
-Note: Item IDs WILL NOT WORK
+
+**Note: Item IDs WILL NOT WORK**
 
 
 ##Blocks:
