@@ -13,11 +13,15 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 
 ## Hooks:
 * `Tick()` - Called every server tick (twentieth of a second)
-* `useItem` - Called whenever an item is used (In Development)
+* `useItem(blockX, blockY, blockZ, blockFace, blockName, playerName)` - Called whenever an item is used
 * `destroyBlock` - Called whenever a block is destroyed (In Development)
-* `onConnect` - Called whenever a client connects to the server (In Development)
+* `onConnect(playerName)` - Called whenever a client connects to the server
+* `onQuit(playerName)` - Called whenever a client leaves the server (and was not kicked)
+* `onKick(playerName, kickReason)` - Called whenever a player is kicked
 
 
 ## Functions:
 * `clientMessage(str)` - Broadcasts a message (str) to the server
 * `addItemInventory(PlayerName, MaterialName, Count)` - Adds an item `MaterialName` to the player `PlayerName`'s inventory (See the List of Material Names page for a list)
+* `getCurrentWorld(playerName)` - Returns the name of the world the player is in
+* `setBlock(worldName, x, y, z, tileName, tileData)` - Sets the block at the specified coordinates to the specified blocktype
