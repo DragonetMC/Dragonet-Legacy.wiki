@@ -1,6 +1,11 @@
 List of Material Names
 Note: Item IDs WILL NOT WORK
 
+
+##Blocks:
+
+
+
 `AIR`
 `STONE`
 `GRASS`
@@ -199,6 +204,11 @@ Note: Item IDs WILL NOT WORK
 `JUNGLE_DOOR`
 `ACACIA_DOOR`
 `DARK_OAK_DOOR`
+
+
+##Items:
+
+
 `IRON_SPADE`
 `IRON_PICKAXE`
 `IRON_AXE`
