@@ -1,5 +1,7 @@
 # DragonetAPI Scripts
 
+## If you build from source, these scripts won't work (we're currently redoing them). 
+
 A DragonetAPI Script (a "DAPIS") is a script (written in the JavaScript language) that can directly interact with the Dragonet server. Hopefully, after some heavy development, this can be similar to the ModPE Mod Scripts for MC:PE, and you could use them interchangeably.
 
 Example:
