@@ -40,7 +40,19 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `getCurrentWorld(player)` - Gets the player's current world's name
 
 ### WorldAPI
-
+* `setArea(worldName, x1, y1, z1, x2, y2, z2, materialName, tileData)` - Sets the area inside the coords provided in the world `worldName` to `materialName` with the data of `tileData`
+* `setBlock(worldName, x, y, z, materialName, tileData)` - Sets the block at the specified coords in the world `worldName` to `materialName` with the data of `tileData`
 ### ServerAPI
+* `banPlayer(player, reason)` - Bans the player `player` for the reason `reason`
+* `clientMessage(message)` - Broadcasts the message `message` to the server
+* `disconnectPlayer(player, message)` - Kicks the player `player` with the reason `message`
+* `getName()` - Returns the server's name (in the server.properties file)
+* `runConsoleCommand(command)` - Runs the specified command `command` (the '/' **cannot** be used before the command)
+* `stop(msg)` - Kicks everyone on the server with the reason `msg` and stops the server
+* `getServer()` - Returns the server
+* `getPlugins()` - Returns an array containing all of the enabled plugins (**not** scripts)
 
 ### ConfigAPI
+* `create(config)` - Creates a new directory in the 'plugins' folder with the name `config` and creates a .yml file with the same name
+* `exists(config)` - Returns `true` or `false` depending on if the specified config file `config` (don't use the .yml   extension) exists
+* `readEntry(config, entry)` - Returns the value of the entry `entry` in the config file `config` or, if the entry does not exist, "EMPTY_NODE"
