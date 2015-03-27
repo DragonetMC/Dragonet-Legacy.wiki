@@ -42,6 +42,7 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 ### WorldAPI
 * `setArea(worldName, x1, y1, z1, x2, y2, z2, materialName, tileData)` - Sets the area inside the coords provided in the world `worldName` to `materialName` with the data of `tileData`
 * `setBlock(worldName, x, y, z, materialName, tileData)` - Sets the block at the specified coords in the world `worldName` to `materialName` with the data of `tileData`
+
 ### ServerAPI
 * `banPlayer(player, reason)` - Bans the player `player` for the reason `reason`
 * `clientMessage(message)` - Broadcasts the message `message` to the server
