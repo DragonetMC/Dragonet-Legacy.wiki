@@ -38,10 +38,17 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `addItemInventory(player, materialName, Count)` - Adds the specified material to the provided player's inventory
 * `clearInventory(player)` - Clears the player's inventory
 * `getCurrentWorld(player)` - Gets the player's current world's name
+* `setHealth(player, health)` - Sets the player `player`'s health to the double `health`
+* `getHealth(player)` - Returns the player `player`'s health in a double
+* `getX(player)` - Returns the player `player`'s X coord
+* `getY(player)` - Returns the player `player`'s Y coord
+* `getZ(player)` - Returns the player `player`'s Z coord
 
 ### WorldAPI
 * `setArea(worldName, x1, y1, z1, x2, y2, z2, materialName, tileData)` - Sets the area inside the coords provided in the world `worldName` to `materialName` with the data of `tileData`
 * `setBlock(worldName, x, y, z, materialName, tileData)` - Sets the block at the specified coords in the world `worldName` to `materialName` with the data of `tileData`
+* `dropItem(worldName, x, y, z, materialName, Count)` - Drops an item of the type `materialName` at the specified coords
+* `getBlockAt(worldName, x, y, z)` - Returns the block at the specified coords
 
 ### ServerAPI
 * `banPlayer(player, reason)` - Bans the player `player` for the reason `reason`
@@ -52,6 +59,7 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `stop(msg)` - Kicks everyone on the server with the reason `msg` and stops the server
 * `getServer()` - Returns the server
 * `getPlugins()` - Returns an array containing all of the enabled plugins (**not** scripts)
+* `logMessage(message, type)`- Logs the message `message` to the server's console. Can be a `debug`, `error`, `trace`, `warn` or `info` message.
 
 ### ConfigAPI
 * `create(config)` - Creates a new directory in the 'plugins' folder with the name `config` and creates a .yml file with the same name
