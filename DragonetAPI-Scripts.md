@@ -65,3 +65,6 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `create(config)` - Creates a new directory in the 'plugins' folder with the name `config` and creates a .yml file with the same name
 * `exists(config)` - Returns `true` or `false` depending on if the specified config file `config` (don't use the .yml   extension) exists
 * `readEntry(config, entry)` - Returns the value of the entry `entry` in the config file `config` or, if the entry does not exist, "EMPTY_NODE"
+
+### ScriptAPI
+The ScriptAPI's documentation is located [here](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI).
