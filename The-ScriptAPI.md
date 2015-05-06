@@ -106,13 +106,14 @@ Scripts.callCustomMethod("myScript_disableFilter", reason);
 ```
 
 ### Multiple Arguments
-After playing around a bit, you may notice that you can only pass one argument. If you want to pass multiple arguments, you'll need to use an array. Check out the (Rhino Documentation)[https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino/FAQ#How_do_I_create_a_Java_array_from_JavaScript.3F] on how to create an array, then just pass it as any other object.
+After playing around a bit, you may notice that you can only pass one argument. If you want to pass multiple arguments, you'll need to use an array. Check out the [Rhino Documentation](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino/FAQ#How_do_I_create_a_Java_array_from_JavaScript.3F) on how to create an array, then just pass it as any other object.
 
 ## Conclusion
 The ScriptAPI can really help you to add interactivity and expandability to your script, by allowing other scripts to work with yours.
 
 ## Other Stuff
 [Original PR with differently worded explanation](https://github.com/DragonetMC/Dragonet/pull/34)
+
 [PR for arguments - not much written here ;3](https://github.com/DragonetMC/Dragonet/pull/35)
 
 ### Coming soon!~
