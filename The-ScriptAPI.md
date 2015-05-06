@@ -69,6 +69,7 @@ And there you have it! Script B can now send a message to script A that only scr
 
 ## Arguments and Variables
 In some cases you'll want to do more than sending signals. Sometimes you'll want to pass a variable along too. Luckily, the ScriptAPI is more than capable of doing something like this. All you have to do is put a variable as your second argument. So, if we decide to update our chat filter to add the blocked message as an argument:
+
 **Your script (Script A)**
 ```javascript
 Scripts.callCustomFunction("myScript_chatBlocked", message);
@@ -84,6 +85,7 @@ function myScript_chatBlocked(message) {
 ```
 
 As you can see, you can now pass arguments! You can do something similar with methods too:
+
 **Your script (Script A)**
 ```javascript
 //This section must be present in your script, and it must be in the postInit section
