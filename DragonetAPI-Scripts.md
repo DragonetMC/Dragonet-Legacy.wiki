@@ -30,7 +30,7 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `ServerAPI` - Help's maintain the server 
 * `ConfigAPI (In development)` - Can create, read, edit, and delete configuration files for DAPIS'
 * `PermissionsAPI (In development)` - Manages permissions for the server
-* `ScriptAPI (In development)` - Can customize the DragonetAPI for JavaScript by adding new hooks and methods, and calling hooks.
+* [`ScriptAPI`](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI) - Can customize the DragonetAPI for JavaScript by adding new hooks and methods, and calling hooks.
 
 ## Functions:
 ### PlayerAPI
