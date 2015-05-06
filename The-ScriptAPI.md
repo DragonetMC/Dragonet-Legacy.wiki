@@ -67,13 +67,55 @@ Scripts.callCustomMethod("myScript_disableFilter");
 
 And there you have it! Script B can now send a message to script A that only script A will receive.
 
+## Arguments and Variables
+In some cases you'll want to do more than sending signals. Sometimes you'll want to pass a variable along too. Luckily, the ScriptAPI is more than capable of doing something like this. All you have to do is put a variable as your second argument. So, if we decide to update our chat filter to add the blocked message as an argument:
+**Your script (Script A)**
+```javascript
+Scripts.callCustomFunction("myScript_chatBlocked", message);
+//"message" can be any object, but it's recommended that you stick to java natives (String, int, byte etc)
+```
+
+**Other scripts (Script B)**
+```javascript
+function myScript_chatBlocked(message) {
+    //Do stuff here. How about...
+    Server.clientMessage("Chat was blocked! Message was: " + message);
+}
+```
+
+As you can see, you can now pass arguments! You can do something similar with methods too:
+**Your script (Script A)**
+```javascript
+//This section must be present in your script, and it must be in the postInit section
+function postInit() {
+    Scripts.addMethod("myScript_disableFilter", "disableFilter_handle", UID);
+    //This is the same as before
+}
+function disableFilter_handle(reason) {
+    //Disable the filter here, however your script does that.
+    if (isValid(reason)) {
+        filterEnabled = false;
+    }
+}
+```
+
+**Other scripts (Script B)**
+```javascript
+Scripts.callCustomMethod("myScript_disableFilter", reason);
+//As with before, you can use any object, but I reccomend you stick to standard Java types (String, int, byte etc)
+```
+
+### Multiple Arguments
+After playing around a bit, you may notice that you can only pass one argument. If you want to pass multiple arguments, you'll need to use an array. Check out the (Rhino Documentation)[https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino/FAQ#How_do_I_create_a_Java_array_from_JavaScript.3F] on how to create an array, then just pass it as any other object.
+
 ## Conclusion
 The ScriptAPI can really help you to add interactivity and expandability to your script, by allowing other scripts to work with yours.
 
 ## Other Stuff
 [Original PR with differently worded explanation](https://github.com/DragonetMC/Dragonet/pull/34)
+[PR for arguments - not much written here ;3](https://github.com/DragonetMC/Dragonet/pull/35)
 
 ### Coming soon!~
- - The ability to pass variables while running custom methods and functions
+ - Auto-expanding of argument arrays (you pass array[b,c,d] they get b,c,d as separate arguments)
 
 Written by Ash. Damn, this took ages.
