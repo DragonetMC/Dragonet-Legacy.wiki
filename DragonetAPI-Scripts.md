@@ -20,14 +20,23 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `onConnect(playerName)` - Called whenever a client connects to the server
 * `onQuit(playerName)` - Called whenever a client leaves the server (and was not kicked)
 * `onKick(playerName, kickReason)` - Called whenever a player is kicked
-* `onCommand(CommandSender, Command, String alias, String[] args)` - Called when someone issues a command registered to the Bukkit server by the script. 
-* `onLoad()`, `onEnable()`, `onDisable()` - The same methods provided by Bukkit plugin interface. 
+* `onCommand(CommandSender sender, String cmdLabel, String alias, String[] args)` - Called when someone issues a command registered to the Bukkit server by the script. 
+* `onLoad(Script currentScript)`, `onEnable()`, `onDisable()` - The same methods provided by Bukkit plugin interface. But one different is that onLoad method has one parameter which represents current script. It extends Bukkit's Plugin interface so it can be used for registering commands, etc. You may need to save this variable for further usage. 
 
 # Example: Registering your own command:
 ```
 var sapi = new ScriptAPI();
+var script;
+function onLoad(currentScript){
+    script = currentScript;
+}
 function onEnable(){
-    sapi.registerCommand(sapi.getCurrentScript(), "mycommand");
+    sapi.registerCommand(script, "mycommand");
+}
+function onCommand(sender, cmd, alias, args){
+    if(cmd.equals("mycommand")){ //cmd is a Java String so we use this way to check equation. 
+        server.sendMessage("Her you called the command '" + cmd + "'. ");
+    }
 }
 ```
 
