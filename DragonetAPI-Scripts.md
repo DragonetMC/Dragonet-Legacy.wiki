@@ -20,7 +20,16 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `onConnect(playerName)` - Called whenever a client connects to the server
 * `onQuit(playerName)` - Called whenever a client leaves the server (and was not kicked)
 * `onKick(playerName, kickReason)` - Called whenever a player is kicked
+* `onCommand(CommandSender, Command, String alias, String[] args)` - Called when someone issues a command registered to the Bukkit server by the script. 
+* `onLoad()`, `onEnable()`, `onDisable()` - The same methods provided by Bukkit plugin interface. 
 
+# Example: Registering your own command:
+```
+var sapi = new ScriptAPI();
+function onEnable(){
+    sapi.registerCommand(sapi.getCurrentScript(), "mycommand");
+}
+```
 
 ## Importable Classes:
 * `PlayerAPI` - Can edit player's attributes
