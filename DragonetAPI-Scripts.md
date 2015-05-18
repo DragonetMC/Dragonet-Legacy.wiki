@@ -1,10 +1,14 @@
 # DragonetAPI Scripts
 
-A DragonetAPI Script (a "DAPIS") is a script (written in the JavaScript language) that can directly interact with the Dragonet server. Hopefully, after some heavy development, this can be similar to the ModPE Mod Scripts for MC:PE, and you could use them interchangeably.
+A DragonetAPI Script (a "DAPIS") is a script (written in the JavaScript language) that can directly interact with the Dragonet server. Hopefully, after some heavy development, this can be similar to the ModPE Mod Scripts for MC:PE, and you could use them interchangeably. And each plugin can be treated like a normal `Bukkit` plugin which means you can call all the Bukkit APIs with ease. 
 
 Example:
 ```javascript
+var this_script;
 var Server = new ServerAPI(); //'Imports' the ServerAPI
+function onLoad(script){
+    this_script = script; //Save this script's Bukkit Plugin instance. 
+}
 
 function Tick()
 {
