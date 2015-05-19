@@ -1,7 +1,14 @@
 # The Dragonet ScriptAPI
 
 ## What is it?
-The ScriptAPI is a JavaScript class (like the ServerAPI or the ConfigAPI) that allows you to send messages and information to other scripts by creating custom functions and methods.
+The ScriptAPI is a JavaScript class (like the ServerAPI or the ConfigAPI) that allows you to send messages and information to other scripts by creating custom functions and methods. Also you can register commands here. 
+
+## Methods List
+* `callCustomFunction(functionName, arguments_array)` - Details below
+* `addMethod(methodName, handlerFunctionName, String ownerUID)` - Details below
+* `callCustomMethod(methodName, arguments_array)` - Details below
+* `registerCommand(script_instance, commandName, handlerFunction)` - Register a command to the server. 
+* `registerCommand(script_instance, commandName, handlerFunction, requiredPermissions)` - Register a command to the server with required permissions(split by `,`). 
 
 ## Okay, so how do I use it?
 It's easy! First, you have to make your ScriptAPI instance. Simply put the following at the top of your script:
