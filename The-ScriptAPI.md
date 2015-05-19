@@ -10,7 +10,15 @@ The ScriptAPI is a JavaScript class (like the ServerAPI or the ConfigAPI) that a
 * `registerCommand(script_instance, commandName, handlerFunction)` - Register a command to the server. 
 * `registerCommand(script_instance, commandName, handlerFunction, requiredPermissions)` - Register a command to the server with required permissions(split by `,`). 
 
-## Okay, so how do I use it?
+### Notice for Commands
+A command handler function *MUST* have 4 arguments which are `CommandSender sender, Command commandInstance, String commandLabel, String[] args`. Here is a example in JavaScript: 
+```javascript
+function myCommandHandler(cs, cmd, label, args){
+    cs.sendMessage("You are calling the command: " + cmd.getLabel());
+}
+```
+
+## How to "Import" the ScriptAPI
 It's easy! First, you have to make your ScriptAPI instance. Simply put the following at the top of your script:
 ```javascript
 var Scripts = new ScriptAPI();
