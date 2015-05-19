@@ -8,7 +8,7 @@ The ScriptAPI is a JavaScript class (like the ServerAPI or the ConfigAPI) that a
 * `addMethod(methodName, handlerFunctionName, String ownerUID)` - Details below
 * `callCustomMethod(methodName, arguments_array)` - Details below
 * `registerCommand(script_instance, commandName, handlerFunction)` - Register a command to the server. 
-* `registerCommand(script_instance, commandName, handlerFunction, requiredPermissions)` - Register a command to the server with required permissions(split by `,`). 
+* `registerCommandWithPerms(script_instance, commandName, handlerFunction, requiredPermissions)` - Register a command to the server with required permissions(split by `,`). 
 
 ### Notice for Commands
 A command handler function *MUST* have 4 arguments which are `CommandSender sender, Command commandInstance, String commandLabel, String[] args`. Here is a example in JavaScript: 
