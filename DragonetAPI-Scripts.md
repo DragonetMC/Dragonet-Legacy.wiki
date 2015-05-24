@@ -1,56 +1,55 @@
 # DragonetAPI Scripts
 
-A DragonetAPI Script (a "DAPIS") is a script (written in the JavaScript language) that can directly interact with the Dragonet server. Hopefully, after some heavy development, this can be similar to the ModPE Mod Scripts for MC:PE, and you could use them interchangeably. And each plugin can be treated like a normal `Bukkit` plugin which means you can call all the Bukkit APIs with ease. 
+A DragonetAPI Script ("DAPIS") is a JavaScript that can directly interact with the Dragonet server. Hopefully, after some heavy development, this could be similar to ModPE Scripts for MC:PE, and they could be used interchangeably. Additionally, each plugin is treated like a normal Bukkit plugin which means you can use any of the Bukkit APIs with ease. 
 
 Example:
 ```javascript
-var this_script;
 var Server = new ServerAPI(); //'Imports' the ServerAPI
+var me; //Create variable to store Bukkit instance in
 function onLoad(script){
-    this_script = script; //Save this script's Bukkit Plugin instance. 
+    me = script; //Do the saving. This isn't completely necessary for this script, but it's good to get in the habit.
 }
-
 function Tick()
 {
-    Server.clientMessage("Server Tick!"); //Broacasts "Server Tick!" to the server
+    Server.clientMessage("Server Tick!"); //Broadcasts "Server Tick!" to the server
 }
 ```
 Save that code as a file with a `.js` extension and plop it in your `plugins` folder, and the next time you launch Dragonet, `"Server Tick!"` will be printed every tick (`0.05` of a second) to the server.
 
 ## Hooks:
 * `Tick()` - Called every server tick (twentieth of a second)
-* `useItem(blockX, blockY, blockZ, blockFace, blockName, playerName)` - Called whenever an item is used
+* `useItem(blockX, blockY, blockZ, blockFace, blockName, playerName)` - Called whenever an item is used.
 * `destroyBlock` - Called whenever a block is destroyed (In Development)
 * `onConnect(playerName)` - Called whenever a client connects to the server
 * `onQuit(playerName)` - Called whenever a client leaves the server (and was not kicked)
 * `onKick(playerName, kickReason)` - Called whenever a player is kicked
-* `onCommand(CommandSender sender, String cmdLabel, String alias, String[] args)` - Called when someone issues a command registered to the Bukkit server by the script. 
-* `onLoad(Script currentScript)`, `onEnable()`, `onDisable()` - The same methods provided by Bukkit plugin interface. But one different is that onLoad method has one parameter which represents current script. It extends Bukkit's Plugin interface so it can be used for registering commands, etc. You may need to save this variable for further usage. 
+* `onCommand(sender, cmdLabel, alias, args)` - Port of Bukkit's hook by the same name. Please note that 'args' is a string array.
+* `onLoad(Script currentScript)`, `onEnable()`, `onDisable()` - The same methods as Bukkit's, except for one thing: 'onLoad''s parameters include the Bukkit representation of the current script, which is useful for registering commands and the like. It's recommended you save this for later.
 
 # Example: Registering your own command:
-```
-var sapi = new ScriptAPI();
-var script;
+```javascript
+var Scripts = new ScriptAPI();
+var me;
 function onLoad(currentScript){
-    script = currentScript;
+    me = currentScript;
 }
 function onEnable(){
-    sapi.registerCommand(script, "mycommand");
+    Scripts.registerCommand(me, "mycommand");
 }
 function onCommand(sender, cmd, alias, args){
-    if(cmd.equals("mycommand")){ //cmd is a Java String so we use this way to check equation. 
-        server.sendMessage("Her you called the command '" + cmd + "'. ");
+    if(cmd.equals("mycommand")){ //cmd is a Java string, so you have to use .equals()
+        //Do whatever here
     }
 }
 ```
 
 ## Importable Classes:
-* `PlayerAPI` - Can edit player's attributes
+* `PlayerAPI` - Edit the attributes of players.
 * `WorldAPI` - Edit, delete or create new worlds
-* `ServerAPI` - Help's maintain the server 
-* `ConfigAPI (In development)` - Can create, read, edit, and delete configuration files for DAPIS'
+* `ServerAPI` - Maintain the server, ban players, run commands and modify chat.
+* `ConfigAPI (In development)` - Create, read, edit, and delete configuration files.
 * `PermissionsAPI (In development)` - Manages permissions for the server
-* [`ScriptAPI`](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI) - Can customize the DragonetAPI for JavaScript by adding new hooks and methods, and calling hooks.
+* [`ScriptAPI`](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI) - Customize the DragonetAPI by adding new hooks, methods and commands.
 
 ## Functions:
 ### PlayerAPI
