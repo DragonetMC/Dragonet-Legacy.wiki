@@ -16,7 +16,7 @@ function Tick()
 ```
 Save that code as a file with a `.js` extension and plop it in your `plugins` folder, and the next time you launch Dragonet, `"Server Tick!"` will be printed every tick (`0.05` of a second) to the server.
 
-## Hooks:
+## Functions:
 * `Tick()` - Called every server tick (twentieth of a second)
 * `useItem(blockX, blockY, blockZ, blockFace, blockName, playerName)` - Called whenever an item is used.
 * `destroyBlock` - Called whenever a block is destroyed (In Development)
@@ -49,9 +49,9 @@ function onCommand(sender, cmd, alias, args){
 * `ServerAPI` - Maintain the server, ban players, run commands and modify chat.
 * `ConfigAPI (In development)` - Create, read, edit, and delete configuration files.
 * `PermissionsAPI (In development)` - Manages permissions for the server
-* [`ScriptAPI`](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI) - Customize the DragonetAPI by adding new hooks, methods and commands.
+* [`ScriptAPI`](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI) - Customize the DragonetAPI by adding new functions, methods and commands.
 
-## Functions:
+## Methods:
 ### PlayerAPI
 * `kill(player)` - Kills the provided player
 * `addItemInventory(player, materialName, Count)` - Adds the specified material to the provided player's inventory
