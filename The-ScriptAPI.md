@@ -69,6 +69,7 @@ And there you have it! Script B can now send a message to script A that only scr
 
 ### Allowing player contact (creating commands)
 *Note: I haven't yet been able to personally test this system - I'm just going to infer what I can from DefinitelyEvil's example script and the code itself. I will update this if I find any issues.*
+
 Creating a command with the ScriptAPI is pretty simple. Since your script is now treated as a Bukkit plugin, you can use nearly the exact same syntax to get a simple command working. For example, let's say we wanted to have a command that enables and disables our chat filter. Here's how we'd do it:
 
 **Your script**
@@ -91,7 +92,7 @@ function onCommand(sender, cmd, alias, args){
 }
 ```
 
-**Note: As I mentioned above, I'm not personally familiar with this system and therefore I don't know the exact syntax. As such, I can't rule out the alternative syntax also posted by DefinitelyEvil which lists the arguments to onCommand as CommandSender, Command, String, String[]. The only difference to the above code would be the first if statement, requiring `cmd.getLabel().equals` instead of just `cmd.equals`. Try it and see what works.**
+*Note: As I mentioned above, I'm not personally familiar with this system and therefore I don't know the exact syntax. As such, I can't rule out the alternative syntax also posted by DefinitelyEvil which lists the arguments to onCommand as CommandSender, Command, String, String[]. The only difference to the above code would be the first if statement, requiring `cmd.getLabel().equals` instead of just `cmd.equals`. Try it and see what works.*
 
 ## Arguments and Variables
 In some cases you'll want to do more than sending signals. Sometimes you'll want to pass a variable along too. Luckily, the ScriptAPI is more than capable of doing something like this. All you have to do is put a variable as your second argument. So, if we decide to update our chat filter to add the blocked message as an argument:
@@ -145,10 +146,10 @@ The ScriptAPI can really help you to add interactivity and expandability to your
 [PR for arguments - not much written here ;3](https://github.com/DragonetMC/Dragonet/pull/35)
 
 ## Complete Methods List
-* `callCustomFunction(functionName, arguments_array)` - Calls a custom function implemented by other scripts. See the tutorial.
-* `addMethod(methodName, handlerFunctionName, String ownerUID)` - Adds a custom method for other scripts to call. See the tutorial.
-* `callCustomMethod(methodName, arguments_array)` - Call a custom method registered with `addMethod`. See the tutorial.
-* `registerCommand(script_instance, commandName, handlerFunction)` - Register a command to the server. See the tutorial.
+* `callCustomFunction(functionName, arguments_array)` - Calls a custom function implemented by other scripts. [See the tutorial](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI#contacting-other-scripts-creating-functions).
+* `addMethod(methodName, handlerFunctionName, String ownerUID)` - Adds a custom method for other scripts to call. [See the tutorial](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI#allowing-other-scripts-to-contact-you-creating-methods).
+* `callCustomMethod(methodName, arguments_array)` - Call a custom method registered with `addMethod`. [See the tutorial](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI#allowing-other-scripts-to-contact-you-creating-methods).
+* `registerCommand(script_instance, commandName, handlerFunction)` - Register a command to the server. [See the tutorial](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI#allowing-player-contact-creating-commands).
 * `registerCommandWithPerms(script_instance, commandName, handlerFunction, requiredPermissions)` - Register a command to the server with required permissions(split by `,`). You're on your own with this one ;3
 
 ### Coming soon!~
