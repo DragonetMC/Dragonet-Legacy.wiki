@@ -24,24 +24,8 @@ Save that code as a file with a `.js` extension and plop it in your `plugins` fo
 * `onQuit(playerName)` - Called whenever a client leaves the server (and was not kicked)
 * `onKick(playerName, kickReason)` - Called whenever a player is kicked
 * `onCommand(sender, cmdLabel, alias, args)` - Port of Bukkit's hook by the same name. Please note that 'args' is a string array.
-* `onLoad(Script currentScript)`, `onEnable()`, `onDisable()` - The same methods as Bukkit's, except for one thing: 'onLoad''s parameters include the Bukkit representation of the current script, which is useful for registering commands and the like. It's recommended you save this for later.
-
-# Example: Registering your own command:
-```javascript
-var Scripts = new ScriptAPI();
-var me;
-function onLoad(currentScript){
-    me = currentScript;
-}
-function onEnable(){
-    Scripts.registerCommand(me, "mycommand");
-}
-function onCommand(sender, cmd, alias, args){
-    if(cmd.equals("mycommand")){ //cmd is a Java string, so you have to use .equals()
-        //Do whatever here
-    }
-}
-```
+* `onLoad(Script currentScript)`, `onEnable()`, `onDisable()` - The same methods as Bukkit's, except for one thing: 'onLoad''s parameters include the Bukkit representation of the current script, which is useful for registering commands and the like. It's recommended you save this for later.  
+*Note: The example of command registration has been moved to the [ScriptAPI page](https://github.com/DragonetMC/Dragonet/wiki/The-ScriptAPI#allowing-player-contact-creating-commands), where a more detailed explanation is present.*
 
 ## Importable Classes:
 * `PlayerAPI` - Edit the attributes of players.
