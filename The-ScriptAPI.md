@@ -85,6 +85,7 @@ function onEnable(){
 }
 function onCommand(sender, cmd, alias, args){
     if(cmd.equals("filter")){ //cmd is a Java string, so you have to use .equals()
+        //Everything from here on out is optional, just showing how to look at command arguments.
         if(args[0].equals("disable")) { //"filter' is our command name and comes int the "cmd" variable, but all arguments come in this array instead
             //Disable our chat filter.
         }
