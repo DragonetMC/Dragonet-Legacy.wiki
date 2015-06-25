@@ -33,7 +33,7 @@ class MainClass{ //Define the main class
     @Listener: org.bukkit.event.player.PlayerJoinEvent
     */
     public function onPlayerJoin($event){
-        $event->sendMessage("You have joined this cool server! ");
+        $event->getPlayer()->sendMessage("You have joined this cool server! ");
     }
 }
 ?>
