@@ -1,3 +1,4 @@
+**Before the plugin system really working, the plugin structure CAN ALWAYS CHANGE! **
 Dragonet also support PHP interface. 
 Example script:
 ```php
@@ -7,23 +8,32 @@ Example script:
 @Author: Developer's Name
 @MainClass: MainClass
 */
-class MainClass{
+//There must be a description section like the code before this line. 
+
+class MainClass{ //Define the main class
     /*
      * PHPPlugin is a Java class extends PluginAdapter which implements Bukkit's Plugin interface.
     */
     /** @var PHPPlugin plugin */
     private $plugin;
 
-    function onLoad($plugin){
+    public function onLoad($plugin){
         $this->plugin = $plugin;
     }
 
-    function onEnable(){
+    public function onEnable(){
         $plugin->getLogger()->info("Plugin enabled! ");
     }
 
-    function onDisable(){
+    public function onDisable(){
         $plugin->getLogger()->info("Plugin disabled! ");
+    }
+
+    /**
+    @Listener: org.bukkit.event.player.PlayerJoinEvent
+    */
+    public function onPlayerJoin($event){
+        $event->sendMessage("You have joined this cool server! ");
     }
 }
 ?>
